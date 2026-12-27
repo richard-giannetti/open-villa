@@ -24,7 +24,7 @@ repository are made up.
 | Admin work | **About 10 hours saved a week** |
 | Email enquiries | **+20%** |
 | Visits to our Airbnb page | **+10%** in a month |
-| Booking rate | **+5%** |
+| Booking rate | **+5%** (relative) |
 
 These are early numbers from one small business, and I can't say how much of the growth comes from the software.
 
