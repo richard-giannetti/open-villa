@@ -10,9 +10,13 @@
     "web": "pnpm --filter @open-villa/web dev",
     "pms": "pnpm --filter @open-villa/pms dev",
     "build": "pnpm -r build",
-    "test": "node --test apps/web/chat/worker.test.mjs",
+    "test": "node --test apps/web/chat/worker.test.mjs tools/blog/tools.test.mjs",
     "test:db": "node --test supabase/tests/access.test.mjs",
+    "blog:check": "node tools/blog/check-posts.mjs --dist apps/web/dist",
     "art": "node scripts/make-art.mjs"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
   },
   "pnpm": {
     "overrides": {

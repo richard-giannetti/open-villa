@@ -15,6 +15,10 @@ made up.
 **Website** (English and Spanish): villa pages, blog, things to do, live prices and direct booking requests, and an
 optional AI chat that answers only from facts you write yourself.
 
+**Blog engine:** instructions and tools for an AI agent that finds what travellers search for, writes separate English
+and Spanish posts, checks every fact against your fact sheet or a source, and refreshes older posts each month. You
+approve each post, or let it publish by itself. Bring your own agent, such as Claude Code.
+
 **PMS** (Spanish, French, English; works on phones):
 
 - Calendar that refuses double bookings, with two-way Airbnb calendar sync
@@ -39,7 +43,7 @@ pnpm pms           # http://localhost:4874, owner@example.com / open-villa-demo
 ```
 
 [Setup guide](docs/setup.md) · [How it fits together](docs/architecture.md) · [What the PMS does](docs/pms.md) ·
-[Chat](docs/chat.md) · [Spanish rules](docs/spain.md)
+[Chat](docs/chat.md) · [Blog engine](docs/blog/setup.md) · [Spanish rules](docs/spain.md)
 
 ## What it doesn't do
 

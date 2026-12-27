@@ -25,4 +25,5 @@
 | `villa.config.json` | Your business name, addresses and public keys |
 | `apps/web` | Website, chat widget, and the Worker in `chat/` |
 | `apps/pms` | Back-office, guest check-in and quote pages |
+| `docs/blog`, `tools/blog` | The blog engine: the agent's instructions, keyword and image tools, post checker |
 | `supabase` | Migrations, functions, demo data, access tests |

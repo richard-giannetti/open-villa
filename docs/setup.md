@@ -65,6 +65,7 @@ Then sign in to the PMS, add your villas (Settings → Villas and rooms), set pr
 ## 5. Optional parts
 
 - **Website chat:** [chat.md](chat.md)
+- **Blog engine:** [blog/setup.md](blog/setup.md)
 - **Airbnb calendars:** PMS → Settings → Airbnb sync, one link each way. Airbnb refreshes every few hours, so leave a
   margin on last-minute direct bookings. To send visitors to your listing too, set `airbnbId` in `villas.ts`.
 - **Automatic emails:** verify a domain in Resend, then
