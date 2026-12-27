@@ -1,0 +1,19 @@
+{
+  "name": "Casa Luma Villas",
+  "shortName": "Casa Luma",
+  "villas": ["Villa Alba", "Casa Marea"],
+  "region": "Costa Serena",
+  "hosts": { "en": "Ana and Tomás", "es": "Ana y Tomás" },
+  "siteUrl": "https://example.com",
+  "pmsUrl": "https://pms.example.com",
+  "email": "hello@example.com",
+  "instagram": "",
+  "demo": true,
+  "chat": false,
+  "chatFrom": "chat@example.com",
+  "previewOrigins": [],
+  "supabaseUrl": "http://127.0.0.1:54321",
+  "supabasePublishableKey": "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
+  "contactFormKey": "",
+  "cloudflareAnalyticsToken": ""
+}

@@ -1,0 +1,35 @@
+---
+// Dates and prices for one villa. With an Airbnb listing: a form that opens Airbnb with the dates filled in, and the
+// direct booking form under it. Without one: direct booking only. The direct form shows once the PMS says the villa
+// is open to it; until then (or if the PMS can't be reached) visitors see how to write instead.
+import type { Villa } from "../data/villas";
+import { pick, paths, t, type Lang } from "../i18n";
+import AvailabilitySearch from "./AvailabilitySearch.astro";
+import BookDirect from "./BookDirect.astro";
+
+interface Props { villa: Villa; lang: Lang; id?: string }
+const { villa, lang, id } = Astro.props;
+const ui = t(lang);
+const c = pick({
+  title: { en: "Dates and prices", es: "Fechas y precios" },
+  lead: { en: "Tell us your dates and how many you are, and we'll reply with a price.", es: "Dinos tus fechas y cuántos sois, y te respondemos con un precio." },
+}, lang);
+---
+<div class="availability-box" id={id}>
+  {villa.airbnbId ? (
+    <AvailabilitySearch villa={villa} lang={lang} />
+  ) : (
+    <div class="ask">
+      <h2>{c.title}</h2>
+      <p>{c.lead}</p>
+      <a class="btn" href={paths.contact[lang]}>{ui.contactUs}</a>
+    </div>
+  )}
+  <BookDirect villa={villa} lang={lang} />
+</div>
+
+<style>
+  .availability-box { scroll-margin-top: 96px; }
+  .ask { text-align: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 24px; }
+  .availability-box:has(:global(.book-direct:not([hidden]))) .ask { display: none; }
+</style>

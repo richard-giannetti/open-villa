@@ -1,0 +1,126 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Reviews from "../components/Reviews.astro";
+import { getVillas, getHostsPhoto } from "../data/villas";
+import { site, getAirports } from "../data/site";
+import { pick, paths, villaPath, postPath, type Lang } from "../i18n";
+import { getPosts, postSlug } from "../i18n/blog";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const villas = getVillas(lang);
+const hosts = getHostsPhoto(lang);
+const posts = (await getPosts(lang)).slice(0, 3);
+const c = pick({
+  title: { en: `Holiday Villas on the ${site.region} | ${site.shortName}`, es: `Villas de vacaciones en la ${site.region} | ${site.shortName}` },
+  description: { en: `Two holiday villas on the ${site.region}: a farmhouse with a pool among the vines, and a town house on the harbour. Book direct with the owners.`, es: `Dos villas de vacaciones en la ${site.region}: una casa de campo con piscina entre viñas y una casa en el puerto. Reserva directa con los dueños.` },
+  eyebrow: { en: `${site.region}`, es: `${site.region}` },
+  heroTitle: { en: "Two houses, one easy holiday", es: "Dos casas, unas vacaciones fáciles" },
+  heroSub: { en: "A farmhouse in the vines and a town house on the harbour. Book straight with the people who own them.", es: "Una casa de campo entre viñas y otra en el puerto. Reserva directamente con sus dueños." },
+  villasEyebrow: { en: "Our villas", es: "Nuestras villas" },
+  villasTitle: { en: "Hills or harbour?", es: "¿Colinas o puerto?" },
+  villasLead: { en: "Twenty minutes apart, and very different weeks. Stay in one, or split a group between the two.", es: "A veinte minutos una de otra y con semanas muy distintas. Quédate en una o reparte al grupo entre las dos." },
+  suites: { en: "bedrooms", es: "dormitorios" },
+  discover: { en: "Discover", es: "Descubre" },
+  aboutEyebrow: { en: "Your hosts", es: "Tus anfitriones" },
+  aboutTitle: { en: `${site.hosts.en}`, es: `${site.hosts.es}` },
+  about1: { en: "We look after both houses ourselves: we answer the emails, meet you at the door and know which neighbour has the good tomatoes.", es: "Cuidamos las dos casas nosotros mismos: contestamos los emails, te recibimos en la puerta y sabemos qué vecino tiene los buenos tomates." },
+  about2: { en: "Booking direct means one conversation from the first question to the last day.", es: "Reservar directamente es tener una sola conversación, desde la primera pregunta hasta el último día." },
+  gettingHere: { en: "Getting here", es: "Cómo llegar" },
+  blogEyebrow: { en: "From the blog", es: "Del blog" },
+  blogTitle: { en: `Around the ${site.region}`, es: `Por la ${site.region}` },
+  blogLead: { en: "Short guides to the places we like.", es: "Guías cortas de los sitios que nos gustan." },
+  readBlog: { en: "Read the blog", es: "Leer el blog" },
+  planTitle: { en: "Plan your stay", es: "Planifica tu estancia" },
+  planLead: { en: "Questions about dates or groups? Write to us at", es: "¿Dudas sobre fechas o grupos? Escríbenos a" },
+  contact: { en: "Contact us", es: "Contáctanos" },
+}, lang);
+---
+<Base lang={lang} title={c.title} description={c.description} image={villas[0].hero.src} alternates={paths.home}>
+  <Hero image={villas[0].hero} eyebrow={c.eyebrow} title={c.heroTitle} subtitle={c.heroSub}>
+    <div class="actions">
+      {villas.map((v) => <a class="btn light" href={villaPath(lang, v.slug)}>{v.name}</a>)}
+    </div>
+  </Hero>
+
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">{c.villasEyebrow}</span>
+        <h2>{c.villasTitle}</h2>
+        <p class="lead">{c.villasLead}</p>
+      </div>
+      <div class="grid cols-2 villas">
+        {villas.map((v) => (
+          <a class="card villa" href={villaPath(lang, v.slug)}>
+            <Image src={v.cover.src} alt={v.cover.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 580px" />
+            <div class="body">
+              <span class="eyebrow">{v.locality}</span>
+              <h3>{v.name}</h3>
+              <p>{v.summary}</p>
+              <p class="facts">{v.facts.suites} {c.suites} · {v.facts.guests}</p>
+              <span class="more">{c.discover} {v.name} →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container split">
+      <Image src={hosts.src} alt={hosts.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 560px" />
+      <div>
+        <span class="eyebrow">{c.aboutEyebrow}</span>
+        <h2>{c.aboutTitle}</h2>
+        <p>{c.about1}</p>
+        <p>{c.about2}</p>
+        <h3>{c.gettingHere}</h3>
+        <ul class="ticks">
+          {getAirports(lang).map((a) => <li>{a.name}: {a.distance}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Reviews lang={lang} />
+
+  <section class="section alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">{c.blogEyebrow}</span>
+        <h2>{c.blogTitle}</h2>
+        <p class="lead">{c.blogLead}</p>
+      </div>
+      <div class="grid cols-3 posts">
+        {posts.map((p) => (
+          <a class="card" href={postPath(lang, postSlug(p))}>
+            {p.data.cover && <Image src={p.data.cover} alt="" widths={[400, 700]} sizes="(max-width: 900px) 100vw, 380px" />}
+            <div class="body"><h3>{p.data.title}</h3></div>
+          </a>
+        ))}
+      </div>
+      <div class="actions" style="justify-content:center"><a class="btn ghost" href={paths.blog[lang]}>{c.readBlog}</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="narrow center">
+      <h2>{c.planTitle}</h2>
+      <p class="lead">{c.planLead} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <div class="actions"><a class="btn" href={paths.contact[lang]}>{c.contact}</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .villas, .posts { margin-top: 44px; }
+  .villa { color: inherit; text-decoration: none; }
+  .villa img { aspect-ratio: 3 / 2; }
+  .facts { font-weight: 600; color: var(--ink); }
+  .more { color: var(--accent); font-weight: 600; }
+  .posts a { color: inherit; text-decoration: none; }
+  .posts h3 { font-size: 1.35rem; margin: 0; }
+</style>

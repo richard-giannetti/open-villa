@@ -1,0 +1,54 @@
+---
+import { reviews, reviewSource } from "../data/reviews";
+import { getVilla } from "../data/villas";
+import { pick, dateLocale, villaPath, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  // On a villa page: only that villa's reviews. Elsewhere: all of them.
+  villaSlug?: string;
+}
+const { lang, villaSlug } = Astro.props;
+const list = reviews.filter((r) => !villaSlug || r.villa === villaSlug);
+const month = new Intl.DateTimeFormat(dateLocale[lang], { month: "long", year: "numeric" });
+const c = pick({
+  eyebrow: { en: "Reviews", es: "Opiniones" },
+  title: { en: "What our guests say", es: "Lo que dicen nuestros huéspedes" },
+  sample: { en: "Sample text, not a real review", es: "Texto de ejemplo, no es una opinión real" },
+  all: { en: "Read all reviews on", es: "Ver todas las opiniones en" },
+}, lang);
+const title = Astro.props.title ?? c.title;
+---
+{list.length > 0 && (
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">{c.eyebrow}</span>
+        <h2>{title}</h2>
+      </div>
+      <div class="list">
+        {list.map((r) => (
+          <figure lang="en">
+            <blockquote>{r.text}</blockquote>
+            <figcaption>{r.author} · {getVilla(lang, r.villa).name}, <span lang={lang}>{month.format(new Date(`${r.date}-15`))}</span></figcaption>
+            {r.sample && <p class="note" lang={lang}>{c.sample}</p>}
+          </figure>
+        ))}
+      </div>
+      {reviewSource && (
+        <div class="actions" style="justify-content:center">
+          <a class="btn ghost" href={reviewSource.url} target="_blank" rel="noopener">{c.all} {reviewSource.name}</a>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .list { display: grid; gap: 24px; margin-top: 36px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  blockquote { margin: 0 0 14px; }
+  figcaption { font-weight: 600; font-size: .92rem; }
+  .note { margin: 6px 0 0; font-size: .85rem; color: var(--muted); }
+</style>

@@ -1,0 +1,10 @@
+// The PMS back-office, served at your PMS address as a single-page app.
+// Data lives in Supabase (see docs/architecture.md); this Worker only serves the files.
+{
+  "name": "open-villa-pms",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

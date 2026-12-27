@@ -1,0 +1,134 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import { getExperiences } from "../data/experiences";
+import { getPartnerGroups } from "../data/partners";
+import { site } from "../data/site";
+import { asset } from "../data/villas";
+import { pick, paths, type Lang } from "../i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { inVilla, nearby } = getExperiences(lang);
+const partnerGroups = getPartnerGroups(lang);
+const c = pick({
+  title: { en: `Things to Do on the ${site.region}: Coves, Castles & Markets`, es: `Qué hacer en la ${site.region}: calas, castillos y mercados` },
+  description: { en: `Our guide to the ${site.region}: a quiet cove, a sunset sail, Montclar castle, a ridge walk and dinner cooked at the villa.`, es: `Nuestra guía de la ${site.region}: una cala tranquila, un paseo en velero, el castillo de Montclar, una ruta y cena en la villa.` },
+  crumb: { en: "Things to do", es: "Qué hacer" },
+  heroAlt: { en: "A sandy cove between cliffs", es: "Una cala de arena entre acantilados" },
+  eyebrow: { en: "Experiences", es: "Experiencias" },
+  heroTitle: { en: `Things to do on the ${site.region}`, es: `Qué hacer en la ${site.region}` },
+  heroSub: { en: "What we tell our own friends when they come to stay.", es: "Lo que les contamos a nuestros amigos cuando vienen." },
+  atVilla: { en: "At the villa", es: "En la villa" },
+  elevate: { en: "Elevate your stay", es: "Una estancia aún mejor" },
+  elevateLead: { en: "We can arrange these at either villa. Ask a week ahead.", es: "Podemos organizarlo en cualquiera de las villas. Avísanos con una semana." },
+  nearbyEyebrow: { en: "Nearby", es: "Cerca" },
+  planTitle: { en: "Let us plan it for you", es: "Déjanos organizarlo" },
+  planLead: { en: "Boats, guides, tickets or a table for ten: tell us what you would like and we will arrange it.", es: "Barcos, guías, entradas o una mesa para diez: dinos qué te apetece y lo organizamos." },
+  contact: { en: "Contact us", es: "Contáctanos" },
+  partnersEyebrow: { en: "Local favourites", es: "Nuestros favoritos" },
+  partnersTitle: { en: "Local businesses we recommend", es: "Negocios locales que recomendamos" },
+  partnersLead: { en: `Local businesses we know and trust. Mention you're staying at ${site.shortName} when you book.`, es: `Negocios de la zona en los que confiamos. Diles que te alojas en ${site.shortName} al reservar.` },
+  localA: { en: `Run a local business on the ${site.region}?`, es: `¿Tienes un negocio en la ${site.region}?` },
+  localLink: { en: "Get in touch", es: "Escríbenos" },
+  localB: { en: "and let's recommend each other.", es: "y nos recomendamos mutuamente." },
+  localSubject: { en: "Local partnership", es: "Colaboración local" },
+}, lang);
+---
+<Base
+  lang={lang}
+  title={c.title}
+  description={c.description}
+  image={asset("experiences/castle")}
+  alternates={paths.thingsToDo}
+  breadcrumbs={[{ name: c.crumb, href: paths.thingsToDo[lang] }]}
+>
+  <Hero image={{ src: asset("experiences/cove"), alt: c.heroAlt }} eyebrow={c.eyebrow} title={c.heroTitle} subtitle={c.heroSub} compact />
+
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">{c.atVilla}</span>
+        <h2>{c.elevate}</h2>
+        <p class="lead">{c.elevateLead}</p>
+      </div>
+      <div class="grid cols-3 list">
+        {inVilla.map((x) => (
+          <article class="card">
+            <Image src={x.image.src} alt={x.image.alt} widths={[400, 700]} sizes="(max-width: 900px) 100vw, 380px" />
+            <div class="body"><h3>{x.title}</h3><p>{x.text}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {nearby.map((g, i) => (
+    <section class:list={["section", { alt: i % 2 === 0 }]}>
+      <div class="container">
+        <span class="eyebrow">{c.nearbyEyebrow}</span>
+        <h2>{g.group}</h2>
+        <div class="grid cols-3 list">
+          {g.items.map((x) => (
+            <article class="card">
+              <Image src={x.image.src} alt={x.image.alt} widths={[400, 700]} sizes="(max-width: 900px) 100vw, 380px" />
+              <div class="body">
+                <h3>{x.title}</h3>
+                <p>{x.text}</p>
+                {x.link && <p><a href={x.link.href} rel="noopener">{x.link.label} →</a></p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  {partnerGroups.length > 0 && (
+    <section class:list={["section", { alt: nearby.length % 2 === 0 }]} id="local-partners">
+      <div class="container">
+        <span class="eyebrow">{c.partnersEyebrow}</span>
+        <h2>{c.partnersTitle}</h2>
+        <p class="lead">{c.partnersLead}</p>
+        <div class="grid cols-3 partners">
+          {partnerGroups.map((g) => (
+            <div>
+              <h3>{g.label}</h3>
+              <ul>
+                {g.items.map((p) => (
+                  <li>
+                    <a href={p.url} rel="noopener">{p.name}</a> <span class="town">· {p.town}</span>
+                    <br /><span class="note">{p.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="narrow center">
+      <h2>{c.planTitle}</h2>
+      <p class="lead">{c.planLead}</p>
+      <div class="actions"><a class="btn" href={paths.contact[lang]}>{c.contact}</a></div>
+      <p class="local">
+        {c.localA} <a href={`mailto:${site.email}?subject=${encodeURIComponent(c.localSubject)}`}>{c.localLink}</a> {c.localB}
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list { margin-top: 36px; }
+  .partners { margin-top: 28px; }
+  .partners h3 { margin-bottom: 10px; }
+  .partners ul { list-style: none; padding: 0; margin: 0; }
+  .partners li { margin-bottom: 14px; }
+  .partners .town { color: var(--muted); }
+  .partners .note { color: var(--muted); font-size: 0.95em; }
+  .local { margin-top: 28px; color: var(--muted); }
+</style>

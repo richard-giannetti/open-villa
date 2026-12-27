@@ -1,0 +1,28 @@
+---
+import type { Villa } from "../data/villas";
+import { t, paths, type Lang } from "../i18n";
+import Availability from "./Availability.astro";
+
+// search: show the availability form here. The overview page already has it near the top, so there this
+// section only links back up to it.
+interface Props { villa: Villa; lang: Lang; search?: boolean }
+const { villa, lang, search = true } = Astro.props;
+const ui = t(lang);
+---
+<section class="section cta">
+  <div class="narrow center">
+    <span class="eyebrow">{ui.bookCta.eyebrow}</span>
+    <h2>{ui.bookCta.title} {villa.name}</h2>
+    <p class="lead">{ui.bookCta.lead}</p>
+    {search && <div class="search"><Availability villa={villa} lang={lang} id="availability" /></div>}
+    <div class="actions">
+      {!search && <a class="btn" href="#availability">{ui.checkAvailability}</a>}
+      <a class="btn ghost" href={paths.contact[lang]}>{ui.contactUs}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { background: var(--mist); }
+  .search { margin-top: 32px; }
+</style>

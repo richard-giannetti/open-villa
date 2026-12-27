@@ -1,0 +1,23 @@
+{
+  "name": "open-villa",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "web": "pnpm --filter @open-villa/web dev",
+    "pms": "pnpm --filter @open-villa/pms dev",
+    "build": "pnpm -r build",
+    "test": "node --test apps/web/chat/worker.test.mjs",
+    "test:db": "node --test supabase/tests/access.test.mjs",
+    "art": "node scripts/make-art.mjs"
+  },
+  "pnpm": {
+    "overrides": {
+      "css-what@<8.1.0": "8.1.0",
+      "domutils@<4.1.0": "4.1.0"
+    }
+  }
+}
