@@ -7,8 +7,26 @@ want direct bookings and less admin.
 | --- | --- |
 | ![Website](docs/images/website.png) | ![PMS](docs/images/pms.png) |
 
-It grew out of running a small family rental business in Spain. The villas, people and places in this repository are
-made up.
+## Why I built it
+
+My family rents out holiday villas in Spain. Behind the nice photos was a lot of admin: guest check-ins, calendars,
+cleaning, and the same questions by email. I wanted a website and a management system that work as one, so that work
+mostly takes care of itself.
+
+I'm a product person: I decided what to build and what to leave out, and Claude Code wrote most of the code. This is a
+generic version, shared so other small owners can use it and improve it. The villas, people and places in this
+repository are made up.
+
+## What changed for us
+
+| | So far |
+| --- | --- |
+| Admin work | **About 10 hours saved a week** |
+| Email enquiries | **+20%** |
+| Visits to our Airbnb page | **+10%** in a month |
+| Booking rate | **+5%** |
+
+These are early numbers from one small business, and I can't say how much of the growth comes from the software.
 
 ## What you get
 
@@ -58,7 +76,7 @@ You are responsible for the law where you rent. See [SECURITY.md](SECURITY.md) f
 ## Built with
 
 Astro, React, Supabase and Cloudflare Workers. It's designed to fit their free plans at the scale of a couple of villas;
-check their current limits for yours. Most of the code was written with Claude Code.
+check their current limits for yours.
 
 [MIT licence](LICENSE). Shared as it is, and [contributions are welcome](CONTRIBUTING.md).
 
